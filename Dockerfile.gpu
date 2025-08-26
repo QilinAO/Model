@@ -1,0 +1,9 @@
+FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+WORKDIR /app
+COPY app.py ./
+# ไม่ copy โมเดล — จะ mount เป็น /app/models ตอนรัน
+# ติดตั้งไลบรารีเว็บ + torchvision ให้เข้ากับ CUDA ที่อยู่ในอิมเมจ
+RUN pip install --no-cache-dir fastapi uvicorn pillow \
+    && pip install --no-cache-dir torchvision --index-url https://download.pytorch.org/whl/cu121
+EXPOSE 8000
+CMD ["uvicorn","app:app","--host","0.0.0.0","--port","8000"]
